@@ -1,0 +1,17 @@
+# UK Road Safety 2023-2025
+
+B142 Data Integration individual project.
+
+**Student:** <Name Surname>, <GH number>
+**Dataset:** Road Safety Data (STATS19), Department for Transport, 2023-2025. Three tables: collisions, vehicles, casualties.
+Source: https://www.gov.uk/government/statistical-data-sets/road-safety-open-data (Open Government Licence v3.0)
+**Video:** will be added later
+
+The code is in `B142_project.dbc`. To open it in Databricks: Workspace > Import > choose the file.
+
+## Work log
+| Date | What I did |
+|---|---|
+| 03.12 | Picked the dataset, made a plan |
+| 04.12-08.12 | Break |
+| 09.12 | Created the repo, loaded the data, first look, bronze tables |
