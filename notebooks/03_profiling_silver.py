@@ -76,7 +76,7 @@ if "age_of_casualty" in casualty.columns:
 # MAGIC 3. Speed limit should be 20, 30, 40, 50, 60 or 70. Anything else becomes null.
 # MAGIC 4. Ages below 0 or above 100 become null.
 # MAGIC 5. Duplicates by key are removed, the row from the latest file is kept.
-# MAGIC 6. Technical columns (`source_file`, `ingested_at`) are dropped, they stay in bronze.
+# MAGIC 6. Technical columns (`source_file`, `ingested_at`, `_corrupt_record`) are dropped, they stay in bronze.
 # MAGIC
 # MAGIC Codes like 9 or 99 ("unknown") are left as they are, they will get labels from the lookup in step 4.
 
@@ -111,13 +111,13 @@ collision_silver = (collision_silver
     .withColumn("month", F.month("collision_date"))
     .withColumn("weekday", F.date_format("collision_date", "E"))
     .withColumn("speed_limit", F.when(F.col("speed_limit").isin(20, 30, 40, 50, 60, 70), F.col("speed_limit")))
-    .drop("date", "time", "source_file", "ingested_at"))
+    .drop("date", "time", "source_file", "ingested_at", "_corrupt_record"))
 
 vehicle_silver = drop_key_duplicates(minus_one_to_null(vehicle), KEYS["vehicle"])
-vehicle_silver = bad_age_to_null(vehicle_silver, "age_of_driver").drop("source_file", "ingested_at")
+vehicle_silver = bad_age_to_null(vehicle_silver, "age_of_driver").drop("source_file", "ingested_at", "_corrupt_record")
 
 casualty_silver = drop_key_duplicates(minus_one_to_null(casualty), KEYS["casualty"])
-casualty_silver = bad_age_to_null(casualty_silver, "age_of_casualty").drop("source_file", "ingested_at")
+casualty_silver = bad_age_to_null(casualty_silver, "age_of_casualty").drop("source_file", "ingested_at", "_corrupt_record")
 
 # COMMAND ----------
 
