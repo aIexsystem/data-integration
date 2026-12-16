@@ -17,3 +17,4 @@ The code is in `B142_project.dbc`. To open it in Databricks: Workspace > Import 
 | 09.12 | Created the repo, loaded the data (9 CSV files, uploaded to the volume from my laptop because the cluster has no internet), first look, bronze tables. Fixed types for collision_ref_no and adjusted_severity, now 0 bad rows |
 | 10.12 | Profiling, cleaning, silver tables |
 | 11.12 | Lookup table, joins of the three tables |
+| 12.12 | Analysis questions 1-5 |
