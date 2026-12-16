@@ -19,3 +19,4 @@ The code is in `B142_project.dbc`. To open it in Databricks: Workspace > Import 
 | 11.12 | Lookup table, joins of the three tables |
 | 12.12 | Analysis questions 1-5 |
 | 14.12 | Analysis questions 6-8 |
+| 16.12 | Analysis questions 9-10, charts |
